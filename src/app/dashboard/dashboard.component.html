@@ -1,0 +1,163 @@
+<app-navbar [isRegisterOpen]="isRegisterOpen"></app-navbar>
+<mat-sidenav-container class="dashboard-sidenav-container" autosize>
+  <mat-sidenav
+    #registerSidenav
+    mode="side"
+    position="end"
+    [(opened)]="isRegisterOpen"
+    [fixedInViewport]="true"
+    fixedTopGap="56"
+    class="register-sidenav"
+  >
+    <div class="sidenav-header">
+      <button
+        mat-icon-button
+        (click)="closeRegisterSidenav()"
+        aria-label="Close register form"
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <!-- Register Form Component -->
+    <app-register [isRegisterOpen]="isRegisterOpen"></app-register>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <section class="dashboard">
+      <div class="dashboard-container">
+        <!-- Add New Vehicle Details Form-->
+
+        <div class="section1">
+          <div class="form-container">
+            <h3>Enter New Vehicle Details</h3>
+            <!-- Vehicle Details Form -->
+            <div class="form-group">
+              <input
+                type="text"
+                placeholder="Vehicle Number (XX00 XX0000)"
+                [(ngModel)]="newVehicle.vehicleNumber"
+                required
+              />
+
+              <input
+                type="text"
+                placeholder="Driver's Name"
+                [(ngModel)]="newVehicle.driverName"
+                required
+              />
+              <select [(ngModel)]="newVehicle.driverCategory" required>
+                <option value="" disabled selected>Select Category</option>
+                <option value="Owner">Owner</option>
+                <option value="Driver">Driver</option>
+              </select>
+
+              <button mat-icon-button color="primary" (click)="queueVehicle()">
+                <mat-icon>add</mat-icon>
+              </button>
+            </div>
+
+            <!-- Vehicles Queue Preview -->
+            <div class="vehicles-queue" *ngIf="queuedVehicles.length">
+              <h3>Vehicles to be submitted</h3>
+              <ul>
+                <li *ngFor="let v of queuedVehicles">
+                  {{ v.vehicleNumber }} - {{ v.driverName }} -
+                  {{ v.driverCategory }} ({{
+                    v.timeOfEntry | date : "MMM dd, yyyy, hh:mm a"
+                  }})
+                </li>
+              </ul>
+              <button
+                mat-raised-button
+                color="accent"
+                (click)="submitQueuedVehicles()"
+              >
+                Submit All
+              </button>
+            </div>
+          </div>
+
+          <!-- Search Option - Vehicle Number/Driver's Name -->
+          <mat-form-field appearance="outline" class="search-box">
+            <mat-label>Search</mat-label>
+            <mat-icon matPrefix>search</mat-icon>
+            <input
+              matInput
+              [(ngModel)]="searchTerm"
+              (input)="filterVehicles()"
+              placeholder="Vehicle Number / Driver Name"
+              autofocus
+            />
+            <!-- CLEAR BUTTON -->
+            <button
+              *ngIf="searchTerm"
+              matSuffix
+              mat-icon-button
+              aria-label="Clear"
+              (click)="clearSearch()"
+            >
+              <mat-icon>close</mat-icon>
+            </button>
+          </mat-form-field>
+        </div>
+
+        <!-- Table View of Vehicles-->
+        <table>
+          <thead>
+            <tr>
+              <th *ngIf="isAdmin" class="th-delete"></th>
+              <th>Vehicle Number</th>
+              <th>Driver's Name</th>
+              <th>Time of Entry</th>
+              <th *ngIf="isAdmin">Time of Exit</th>
+              <th>Status</th>
+              <th class="th-exit"></th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let vehicle of filteredVehicles">
+              <td *ngIf="isAdmin" class="td-delete">
+                <mat-icon
+                  class="delete-icon"
+                  matTooltip="Delete Record"
+                  role="button"
+                  tabindex="0"
+                  *ngIf="authService.isAdmin()"
+                  (click)="requestDelete(vehicle)"
+                >
+                  delete
+                </mat-icon>
+              </td>
+              <td data-label="Vehicle #">{{ vehicle.vehicleNumber }}</td>
+              <td data-label="Driver">{{ vehicle.driverName }}</td>
+              <td data-label="Entry">
+                {{ vehicle.timeOfEntry | date : "MMM dd, yyyy, hh:mm a" }}
+              </td>
+              <td *ngIf="isAdmin" data-label="Exit">
+                {{
+                  vehicle.timeOfExit
+                    ? (vehicle.timeOfExit | date : "MMM dd, yyyy, hh:mm a")
+                    : "—"
+                }}
+              </td>
+              <td data-label="Status">
+                {{ vehicle.status }}
+              </td>
+              <td class="td-exit">
+                <button
+                  class="exit-buttton"
+                  *ngIf="vehicle.status === 'Parked'"
+                  (click)="markAsExited(vehicle)"
+                >
+                  Exit
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </mat-sidenav-content>
+</mat-sidenav-container>

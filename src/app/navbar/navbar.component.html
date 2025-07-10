@@ -1,0 +1,22 @@
+<nav class="navbar mat-elevation-z2">
+  <div class="logo">Parking Lot Manager</div>
+
+  <div class="user" *ngIf="isLoggedIn; else loggedOut">
+    <strong>{{ username || 'User' }}</strong>
+
+    <button mat-icon-button [matMenuTriggerFor]="menu">
+      <mat-icon>menu</mat-icon>
+    </button>
+
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item (click)="logout()">Logout</button>
+      <button mat-menu-item *ngIf="isAdmin && !isRegisterOpen" (click)="registerNewUser()">
+        Register New User
+      </button>
+    </mat-menu>
+  </div>
+
+  <ng-template #loggedOut>
+    <a routerLink="/login">Login</a>
+  </ng-template>
+</nav>

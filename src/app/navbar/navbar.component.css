@@ -1,0 +1,46 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  background: #33587b;
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  box-shadow: 0 2px 6px rgba(0,0,0,.2);
+}
+
+.mat-icon {
+  font-family: 'Material Icons' !important;
+  font-size: 32px !important;
+  line-height: 1 !important;
+  color: white !important;
+}
+
+.menu-button {
+  padding: 8px;
+  background: transparent;
+  border: none;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.user {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+a {
+  color: white;
+  text-decoration: none;
+}
+
+
+@media (max-width: 600px) {
+  .navbar { flex-direction: column; align-items: flex-start; }
+  .user { margin-top: 8px; }
+}

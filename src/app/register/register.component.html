@@ -1,0 +1,26 @@
+<mat-spinner *ngIf="isLoading" diameter="100"></mat-spinner>
+<div *ngIf="!isLoading" class="register-container">
+  <h2>New User</h2>
+  <form (ngSubmit)="signUp()">
+    <input
+      type="text"
+      [(ngModel)]="username"
+      name="username"
+      placeholder="Username"
+      required
+    />
+    <input
+      type="password"
+      [(ngModel)]="password"
+      name="password"
+      placeholder="Password"
+      required
+    />
+    <select [(ngModel)]="selectedValue" name="role" required>
+      <option value="" disabled selected>Select a role</option>
+      <option *ngFor="let role of roles" [value]="role">{{ role }}</option>
+    </select>
+
+    <button type="submit">SignUp</button>
+  </form>
+</div>

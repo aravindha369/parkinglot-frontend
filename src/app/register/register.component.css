@@ -1,0 +1,72 @@
+.register-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  font-family: "Poppins";
+  justify-content: center;
+  align-items: center;
+  background: #f3f3f3;
+}
+
+.login-container h2 {
+  text-align: center;
+  font-weight: 400;
+  color: #33587b;
+}
+
+form {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.register-container input,
+.register-container select
+{
+  width: 80%;
+  padding: 12px;
+  margin: 12px 0;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.register-container select option  {
+  font-family: Poppins;
+  font-size: 14px;
+  color: #333;
+  background-color: white;
+}
+
+.register-container button {
+  width: 50%;
+  padding: 12px;
+  margin: 10px;
+  border-radius: 20px;
+  border: none;
+  font-size: 18px;
+  color: #f3f3f3;
+  background-color: #33587b;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 10px rgba(30, 136, 229, 0.4);
+}
+
+.register-container button:hover {
+  background-color: #818e9b;
+  box-shadow: 0 6px 16px rgba(21, 101, 192, 0.5);
+}
+
+.snack-success {
+  background-color: #4caf50;
+  color: white;
+}
+
+.snack-error {
+  background-color: #f44336;
+  color: white;
+}

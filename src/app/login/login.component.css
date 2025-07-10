@@ -1,0 +1,75 @@
+.login-page {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  font-family: "Poppins";
+}
+
+.logo {
+  flex: 1;
+  display: flex;
+}
+
+.login-image {
+  width: 100%;
+  height: auto;
+}
+
+.login-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: linear-gradient(to right, #668aad 0%, #f3f3f3 100%);
+}
+
+.login-container h2 {
+  text-align: center;
+  color: #33587b;
+}
+
+form {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-container input {
+  width: 80%;
+  padding: 12px;
+  margin: 12px 0;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.login-container button {
+  width: 50%;
+  padding: 12px;
+  margin: 10px;
+  border-radius: 20px;
+  border: none;
+  font-size: 18px;
+  color: #f3f3f3;
+  background-color: #33587b;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 10px rgba(30, 136, 229, 0.4);
+}
+
+.login-container button:hover {
+  background-color: #818e9b;
+  box-shadow: 0 6px 16px rgba(21, 101, 192, 0.5);
+}
+
+.error {
+  color: #d32f2f;
+  margin-top: 12px;
+  font-weight: normal;
+}

@@ -1,0 +1,187 @@
+* {
+    margin : 0;
+    padding : 0;
+    box-sizing: border-box;
+}
+
+.dashboard {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  color: #33587b;
+  margin: 0;
+  padding: 0;
+}
+
+.register-sidenav {
+  width: 350px;
+  height:100%;
+  padding: 16px;
+  background: #f3f3f3;
+}
+
+
+/* Container */
+.dashboard-container {
+  margin: 0 auto;
+  padding: 12px;
+}
+
+/* Headings */
+h3{
+  margin-top: 16px;
+  color: #33587b;
+  font-family:Poppins;
+  font-weight: 500;
+}
+
+
+.section1 {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+  margin-left: 50px;
+}
+
+.form-container {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Form */
+.form-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.form-group input,
+.form-group select {
+  padding: 10px;
+  border: 1px solid #818e9b;
+  border-radius: 6px;
+  font-size: 14px;
+  width: 250px;
+}
+
+.form-group select option{
+  color:#33587b;
+}
+
+.vehicles-queue li {
+  font-family:Poppins;
+  margin-bottom:10px;
+  margin-top: 10px;
+}
+
+.snack-success {
+  background-color: #4caf50;
+  color: white;
+}
+
+.snack-error {
+  background-color: #f44336;
+  color: white;
+}
+
+.search-box {
+  width: 100%;
+  max-width: 300px;
+  margin-top: 16px;
+  margin-right: 50px;
+  color: #33587b;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #818e9b;
+  text-align: center;
+}
+
+th { 
+  background: #33587b;
+  font-weight: 500; 
+  color: #fff;
+}
+
+tbody tr:hover { 
+  background: #9bb7d2; 
+}
+
+.exit-buttton {
+  background: #33587b;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Delete Button */
+.delete-icon {
+  cursor: pointer;
+  color: #33587b;
+  font-size: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  padding: 4px;
+  margin-left: 20px;
+  border-radius: 50%;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.delete-icon:hover {
+  background-color: #859cb0;
+  color: white;
+}
+
+.delete-icon:focus {
+  outline: 2px solid #33587b;
+  outline-offset: 2px;
+}
+
+.th-delete, .td-delete,
+.th-exit, .td-exit {
+  width: 40px;
+  padding: 0;
+  text-align: center;
+}
+
+.th-exit, .td-exit {
+  padding-right: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+  table, thead, tbody, th, td, tr { display: block; }
+  thead { display: none; }
+
+  td {
+    position: relative;
+    padding-left: 50%;
+  }
+
+  td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 12px;
+    font-weight: bold;
+  }
+
+}
