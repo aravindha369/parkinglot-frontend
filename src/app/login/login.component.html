@@ -4,21 +4,27 @@
   </div>
   <div class="login-container">
     <h2>Login</h2>
-    <form (ngSubmit)="login()">
-      <input
-        type="text"
-        [(ngModel)]="username"
-        name="username"
-        placeholder="Username"
-        required
-      />
-      <input
-        type="password"
-        [(ngModel)]="password"
-        name="password"
-        placeholder="Password"
-        required
-      />
+    <form *ngIf="loginForm" [formGroup]="loginForm" (ngSubmit)="login()">
+
+      <div class="input-wrapper">
+        <input id="username" type="text" placeholder="Username" formControlName="username"/>
+      </div>
+      <div class="error" *ngIf="loginForm.get('username')?.invalid && loginForm.get('username')?.touched">
+        <span *ngIf="loginForm.get('username')?.errors?.['required']">Username is required</span>
+        <span *ngIf="loginForm.get('username')?.errors?.['pattern']">Username must contain only letters, numbers, and spaces.</span>
+      </div>
+
+      <div class="input-wrapper">
+        <input id="password" [type]="hidePassword ? 'password' : 'text'" placeholder="Password" formControlName="password"/>
+        <span class="toggle-icon" (click)="hidePassword = !hidePassword">
+          <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </span>
+      </div>
+      <div class="error" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+        <span *ngIf="loginForm.get('password')?.errors?.['required']">Password is required</span>
+        <span *ngIf="loginForm.get('password')?.errors?.['pattern']">Password must contain min 7 characters - letters, numbers & specialcharacters allowed.</span>
+      </div>
+
       <button type="submit">Login</button>
     </form>
     <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>

@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { Router } from '@angular/router';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AuthService, SignUpResponse } from '../services/auth.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
@@ -16,11 +16,13 @@ export class RegisterComponent {
   isLoading = false;
   roles: string[] = [];
   selectedValue: string = '';
-  isAdmin:boolean = false;
+  isAdmin: boolean = false;
+  signupForm!: FormGroup;
 
   constructor(
     private authService: AuthService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private fb: FormBuilder
   ) {}
 
   @Input()
@@ -31,15 +33,27 @@ export class RegisterComponent {
   }
 
   ngOnInit() {
-    if(this.isAdmin = this.authService.isAdmin()) {
+    if ((this.isAdmin = this.authService.isAdmin())) {
       this.authService.fetchUserRole().subscribe((data) => {
-      this.roles = data;
-    });
+        this.roles = data;
+        this.buildSignup();
+      });
     }
+  }
+
+  private buildSignup(): void {
+    this.signupForm = this.fb.group({
+      username: ['',[Validators.required,Validators.pattern('^[A-Za-z0-9]+(?:\\s[A-Za-z0-9]+)*$')]],
+      password: ['',[Validators.required, Validators.pattern('^[A-Za-z0-9@#$%^&+=!]{7,}$')]],
+      role: ['', Validators.required]
+    });
   }
 
   signUp(): void {
     this.isLoading = true;
+    this.username = this.signupForm.get('username')?.value;
+    this.password = this.signupForm.get('password')?.value;
+    this.selectedValue = this.signupForm.get('role')?.value;
 
     if (!this.username || !this.password || !this.selectedValue) {
       this.snackBar.open('Please enter valid details', 'Close', {
@@ -58,9 +72,15 @@ export class RegisterComponent {
     this.authService.signupService(payload).subscribe(
       (signUpResponse: SignUpResponse) => {
         this.isLoading = false;
-        this.username = '';
-        this.password = '';
-        this.selectedValue = '';
+
+        this.signupForm.reset();
+        Object.keys(this.signupForm.controls).forEach((key) => {
+          const control = this.signupForm.get(key);
+          control?.setErrors(null);
+          control?.markAsPristine();
+          control?.markAsUntouched();
+        });
+
         this.snackBar.open(signUpResponse.message, 'Close', {
           duration: 3000,
           panelClass: ['snack-success'],
@@ -81,8 +101,12 @@ export class RegisterComponent {
   }
 
   resetForm() {
-    this.username = '';
-    this.password = '';
-    this.selectedValue = '';
+    this.signupForm.reset();
+        Object.keys(this.signupForm.controls).forEach((key) => {
+          const control = this.signupForm.get(key);
+          control?.setErrors(null);
+          control?.markAsPristine();
+          control?.markAsUntouched();
+        });
   }
 }

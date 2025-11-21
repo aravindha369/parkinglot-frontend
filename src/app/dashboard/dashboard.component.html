@@ -1,20 +1,8 @@
 <app-navbar [isRegisterOpen]="isRegisterOpen"></app-navbar>
 <mat-sidenav-container class="dashboard-sidenav-container" autosize>
-  <mat-sidenav
-    #registerSidenav
-    mode="side"
-    position="end"
-    [(opened)]="isRegisterOpen"
-    [fixedInViewport]="true"
-    fixedTopGap="56"
-    class="register-sidenav"
-  >
+  <mat-sidenav #registerSidenav mode="side" position="end" [(opened)]="isRegisterOpen" [fixedInViewport]="true" fixedTopGap="56" class="register-sidenav">
     <div class="sidenav-header">
-      <button
-        mat-icon-button
-        (click)="closeRegisterSidenav()"
-        aria-label="Close register form"
-      >
+      <button mat-icon-button (click)="closeRegisterSidenav()" class="close-icon">
         <mat-icon>close</mat-icon>
       </button>
     </div>
@@ -31,33 +19,46 @@
         <div class="section1">
           <div class="form-container">
             <h3>Enter New Vehicle Details</h3>
-            <!-- Vehicle Details Form -->
-            <div class="form-group">
-              <input
-                type="text"
-                placeholder="Vehicle Number (XX00 XX0000)"
-                [(ngModel)]="newVehicle.vehicleNumber"
-                required
-              />
+            <form *ngIf="vehicleEntryForm" [formGroup]="vehicleEntryForm" (ngSubmit)="queueVehicle()">
+              <div class="form-field">
+                <label>Vehicle Number</label>
+                <input id="vehicleNumber" type="text" placeholder="XX00 XX0000" formControlName="vehicleNumber"/>
+                <div class="error" *ngIf="vehicleEntryForm.get('vehicleNumber')?.invalid && vehicleEntryForm.get('vehicleNumber')?.touched">
+                  <span *ngIf="vehicleEntryForm.get('vehicleNumber')?.errors?.['required']">Vehicle Number is required</span>
+                  <span *ngIf="vehicleEntryForm.get('vehicleNumber')?.errors?.['pattern']">Vehicle Number must match the pattern</span>
+                </div>
+              </div>
 
-              <input
-                type="text"
-                placeholder="Driver's Name"
-                [(ngModel)]="newVehicle.driverName"
-                required
-              />
-              <select [(ngModel)]="newVehicle.driverCategory" required>
-                <option value="" disabled selected>Select Category</option>
-                <option value="Owner">Owner</option>
-                <option value="Driver">Driver</option>
-              </select>
+              <div class="form-field">
+                <label>Driver's Name</label>
+                <input id="driverName" type="text" placeholder="Harry Potter" formControlName="driverName" />
+                <div class="error" *ngIf="vehicleEntryForm.get('driverName')?.invalid && vehicleEntryForm.get('driverName')?.touched">
+                  <span *ngIf="vehicleEntryForm.get('driverName')?.errors?.['required']">Driver's Name is required</span>
+                  <span *ngIf="vehicleEntryForm.get('driverName')?.errors?.['pattern']">Captial followed by letters and spaces only.</span>
+                </div>
+              </div>
+              
+              <div class="form-field">
+                <label>Owner/Driver</label>
+                <select id="driverCategory" formControlName="driverCategory">
+                  <option value="" disabled>Select Category</option>
+                  <option value="Owner">Owner</option>
+                  <option value="Driver">Driver</option>
+                </select>
+                <div class="error" *ngIf="vehicleEntryForm.get('driverCategory')?.invalid && vehicleEntryForm.get('driverCategory')?.touched">
+                  Driver's category is required
+                </div>
+              </div>
 
-              <button mat-icon-button color="primary" (click)="queueVehicle()">
+              <div class="form-field" class="add-btn">
+              <button mat-icon-button color="primary" type="submit" [disabled]="vehicleEntryForm.invalid">
                 <mat-icon>add</mat-icon>
               </button>
-            </div>
+              </div>
 
-            <!-- Vehicles Queue Preview -->
+            </form>
+
+             <!-- Vehicles Queue Preview -->
             <div class="vehicles-queue" *ngIf="queuedVehicles.length">
               <h3>Vehicles to be submitted</h3>
               <ul>
@@ -68,38 +69,37 @@
                   }})
                 </li>
               </ul>
-              <button
-                mat-raised-button
-                color="accent"
-                (click)="submitQueuedVehicles()"
-              >
+              <button mat-raised-button class="vehicleSubmit" color="accent" (click)="submitQueuedVehicles()">
                 Submit All
               </button>
             </div>
           </div>
+        
 
           <!-- Search Option - Vehicle Number/Driver's Name -->
-          <mat-form-field appearance="outline" class="search-box">
-            <mat-label>Search</mat-label>
-            <mat-icon matPrefix>search</mat-icon>
-            <input
-              matInput
-              [(ngModel)]="searchTerm"
-              (input)="filterVehicles()"
-              placeholder="Vehicle Number / Driver Name"
-              autofocus
-            />
-            <!-- CLEAR BUTTON -->
-            <button
-              *ngIf="searchTerm"
-              matSuffix
-              mat-icon-button
-              aria-label="Clear"
-              (click)="clearSearch()"
-            >
-              <mat-icon>close</mat-icon>
-            </button>
-          </mat-form-field>
+          <div class="search-container">
+            <mat-form-field appearance="outline" class="search-box">
+              <mat-label>Search</mat-label>
+              <mat-icon matPrefix>search</mat-icon>
+              <input
+                matInput
+                [(ngModel)]="searchTerm"
+                (input)="filterVehicles()"
+                placeholder="Vehicle Number / Driver Name"
+                autofocus
+              />
+              <!-- CLEAR BUTTON -->
+              <button
+                *ngIf="searchTerm"
+                matSuffix
+                mat-icon-button
+                aria-label="Clear"
+                (click)="clearSearch()"
+              >
+                <mat-icon>close</mat-icon>
+              </button>
+            </mat-form-field>
+          </div>
         </div>
 
         <!-- Table View of Vehicles-->
