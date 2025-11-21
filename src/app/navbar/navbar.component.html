@@ -2,7 +2,7 @@
   <div class="logo">Parking Lot Manager</div>
 
   <div class="user" *ngIf="isLoggedIn; else loggedOut">
-    <strong>{{ username || 'User' }}</strong>
+    <strong class="username-text">{{ username || 'User' }}</strong>
 
     <button mat-icon-button [matMenuTriggerFor]="menu">
       <mat-icon>menu</mat-icon>

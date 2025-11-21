@@ -1,28 +1,48 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+}
+
 .login-page {
   display: flex;
+  flex-direction: row;
   height: 100vh;
   width: 100%;
   font-family: "Poppins";
+  overflow-x: hidden;
 }
 
 .logo {
   flex: 1;
+  min-width: 300px;
   display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #668aad;
+  overflow: hidden;
 }
 
 .login-image {
   width: 100%;
   height: auto;
+  object-fit: cover;
 }
 
 .login-container {
   flex: 1;
+  min-width: 300px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   padding: 24px;
   background: linear-gradient(to right, #668aad 0%, #f3f3f3 100%);
+  box-sizing: border-box;
 }
 
 .login-container h2 {
@@ -38,19 +58,47 @@ form {
   align-items: center;
 }
 
-.login-container input {
-  width: 80%;
-  padding: 12px;
+.input-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
   margin: 12px 0;
-  align-items: center;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 12px 40px 12px 12px;
   border: 1px solid #ccc;
   border-radius: 20px;
   font-size: 16px;
   box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-wrapper input:focus {
+  border-color: #33587b;
+  box-shadow: 0 0 5px rgba(51, 88, 123, 0.6);
+  outline: none;
+}
+
+.toggle-icon {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #33587b;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
 }
 
 .login-container button {
-  width: 50%;
+  width: 100%;
+  max-width: 200px;
   padding: 12px;
   margin: 10px;
   border-radius: 20px;
@@ -70,6 +118,43 @@ form {
 
 .error {
   color: #d32f2f;
-  margin-top: 12px;
+  margin-top: 4px;
+  margin-bottom: 4px;
   font-weight: normal;
+  font-size: 12px;
 }
+
+@media (max-width: 768px) {
+  .login-page {
+    flex-direction: column;
+  }
+
+  .logo {
+    display: none;
+  }
+
+  .login-container {
+    width: 100%;
+    padding: 24px 12px;
+    align-items: center;
+  }
+
+  form {
+    max-width: 400px;
+    width: 100%;
+  }
+
+  .input-wrapper input {
+    width: 90%;
+  }
+
+  .login-container button {
+    width: 90%;
+  }
+
+   .toggle-icon {
+    right: 40px;
+    font-size: 20px;
+  }
+}
+

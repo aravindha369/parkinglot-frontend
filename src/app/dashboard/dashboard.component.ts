@@ -1,4 +1,5 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { VehicleService } from '../services/vehicle.service';
 import { AuthService } from '../services/auth.service';
 import { Router } from '@angular/router';
@@ -7,7 +8,6 @@ import { Subscription } from 'rxjs';
 import { DialogComponent } from '../dialog/dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { NgForm } from '@angular/forms';
 
 export interface Vehicle {
   id?: number;
@@ -26,20 +26,13 @@ export interface Vehicle {
   styleUrl: './dashboard.component.css',
 })
 export class DashboardComponent implements OnInit {
-  constructor(
-    private vehicleService: VehicleService,
-    public authService: AuthService,
-    private router: Router,
-    private layoutService: LayoutService,
-    private dialog: MatDialog,
-    private snackBar: MatSnackBar
-  ) {}
 
   private subscription!: Subscription;
 
   isAdmin: boolean = false;
   isRegisterOpen = false;
 
+  vehicleEntryForm!: FormGroup;
   vehicles: Vehicle[] = [];
   filteredVehicles: Vehicle[] = [];
   searchTerm: string = '';
@@ -53,11 +46,22 @@ export class DashboardComponent implements OnInit {
 
   errorMessage: string = '';
   successMessage: string = '';
+  
+  constructor(
+    private fb: FormBuilder,
+    private vehicleService: VehicleService,
+    public authService: AuthService,
+    private router: Router,
+    private layoutService: LayoutService,
+    private dialog: MatDialog,
+    private snackBar: MatSnackBar
+  ) {}
 
   ngOnInit() {
     if (!this.authService.isLoggedIn()) {
       this.router.navigate(['/login']);
     }
+    this.buildForm();
     this.isAdmin = this.authService.isAdmin();
     this.getVehicles();
     this.subscription = this.layoutService.registerToggle.subscribe(() => {
@@ -77,18 +81,19 @@ export class DashboardComponent implements OnInit {
     this.isRegisterOpen = false;
   }
 
-  submitForm(form: NgForm) {
-    if (form.valid) {
-      this.queueVehicle();
-    } else {
-      form.form.markAllAsTouched();
-    }
+  private buildForm():void {
+    this.vehicleEntryForm = this.fb.group({
+      vehicleNumber: ['', [Validators.required, Validators.pattern('^[A-Z]{2}[0-9]{2}\\s[A-Z]{2}[0-9]{4}$')]],
+      driverName: ['', [Validators.required, Validators.pattern('^[A-Z][a-z]*(\\s[A-Z][a-z]*)*$')]],
+      driverCategory: ['', Validators.required],
+    });
   }
 
   queueVehicle(): void {
-    const num = this.newVehicle.vehicleNumber?.trim();
-    const name = this.newVehicle.driverName?.trim();
-    const category = this.newVehicle.driverCategory?.trim();
+    console.log("queue added");
+    const num = this.vehicleEntryForm.get('vehicleNumber')?.value;
+    const name = this.vehicleEntryForm.get('driverName')?.value;
+    const category = this.vehicleEntryForm.get('driverCategory')?.value;
 
     if (!num || !name || !category) {
       this.errorMessage = 'All fields are required.';
@@ -104,8 +109,18 @@ export class DashboardComponent implements OnInit {
     };
 
     this.queuedVehicles.push(entry);
+    
+    this.vehicleEntryForm.reset();
+    Object.keys(this.vehicleEntryForm.controls).forEach(key => {
+      const control = this.vehicleEntryForm.get(key);
+      control?.setErrors(null);
+      control?.markAsPristine();
+      control?.markAsUntouched();
+    });
+
     this.newVehicle = { vehicleNumber: '', driverName: '', driverCategory: '' };
     this.successMessage = 'Vehicle added to queue.';
+    this.errorMessage = '';
   }
 
   submitQueuedVehicles(): void {
